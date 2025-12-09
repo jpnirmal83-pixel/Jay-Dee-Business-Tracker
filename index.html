@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jay Dee Business Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body">
+    <div class="app-shell d-flex min-vh-100">
+        <aside class="sidebar d-flex flex-column p-4 text-white">
+            <div class="brand d-flex align-items-center gap-3 mb-4">
+                <div class="logo-mark">JD</div>
+                <div>
+                    <p class="brand-title mb-0">Jay Dee</p>
+                    <small class="text-white-50">Business Tracker</small>
+                </div>
+            </div>
+            <p class="text-uppercase small fw-semibold text-white-50 mb-2">Modules</p>
+            <div class="nav nav-pills flex-column gap-2" id="businessTabs" role="tablist">
+                <button class="nav-link active d-flex justify-content-between align-items-center" id="target-tab" data-bs-toggle="tab" data-bs-target="#target" type="button" role="tab">
+                    <span>Target</span>
+                    <span class="material-dot"></span>
+                </button>
+                <button class="nav-link d-flex justify-content-between align-items-center" id="sale-tab" data-bs-toggle="tab" data-bs-target="#sale" type="button" role="tab">
+                    <span>Sale</span>
+                    <span class="material-dot"></span>
+                </button>
+                <button class="nav-link d-flex justify-content-between align-items-center" id="finance-tab" data-bs-toggle="tab" data-bs-target="#finance" type="button" role="tab">
+                    <span>Finance</span>
+                    <span class="material-dot"></span>
+                </button>
+                <button class="nav-link d-flex justify-content-between align-items-center" id="report-tab" data-bs-toggle="tab" data-bs-target="#report" type="button" role="tab">
+                    <span>Report</span>
+                    <span class="material-dot"></span>
+                </button>
+            </div>
+            <div class="mt-5">
+                <p class="text-uppercase small fw-semibold text-white-50 mb-3">Settings</p>
+                <ul class="list-unstyled sidebar-links">
+                    <li>Members</li>
+                    <li>Projects</li>
+                    <li>Billing</li>
+                    <li>Support</li>
+                </ul>
+            </div>
+        </aside>
+        <main class="main-panel flex-grow-1 d-flex flex-column">
+            <header class="main-header px-4 py-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="text-uppercase text-muted small mb-1">Dashboard</p>
+                    <h1 class="fw-semibold mb-1">Jay Dee Business Tracker</h1>
+                    <p class="text-muted mb-0">Monitor targets, sales, finance, and reports in one view.</p>
+                </div>
+                <div class="header-tools d-flex align-items-center gap-3">
+                    <button class="btn btn-light btn-sm">Notifications</button>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="avatar">M</div>
+                        <div>
+                            <p class="mb-0 fw-semibold">Maria</p>
+                            <small class="text-muted">Admin</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="content-area p-4">
+                <div class="tab-content" id="businessTabsContent">
+            <!-- Target Module -->
+            <section class="tab-pane fade show active" id="target" role="tabpanel">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-lg-5">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Product / Service Target</h5>
+                                <form id="productForm" class="row g-3">
+                                    <input type="hidden" id="productId" />
+                                    <div class="col-12">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" id="productName" class="form-control" placeholder="e.g. Premium Consulting" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Price</label>
+                                        <input type="number" id="productPrice" class="form-control" min="0" step="0.01" required />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Target Quantity</label>
+                                        <input type="number" id="targetQuantity" class="form-control" min="0" step="1" required />
+                                    </div>
+                                    <div class="col-12 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary flex-grow-1">Save Product</button>
+                                        <button type="reset" id="resetProductForm" class="btn btn-outline-secondary">Clear</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0">Target Breakdown</h5>
+                                    <div class="summary-pill">
+                                        Total Target Value:
+                                        <span id="targetTotalValue" class="fw-bold text-success">₹0.00</span>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-striped align-middle" id="productTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Product</th>
+                                                <th>Price</th>
+                                                <th>Target Qty</th>
+                                                <th>Total</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sale Module -->
+            <section class="tab-pane fade" id="sale" role="tabpanel">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-xl-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Daily Sale Entry</h5>
+                                <form id="saleForm" class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">Date</label>
+                                        <input type="date" id="saleDate" class="form-control" required />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Product</label>
+                                        <select id="saleProduct" class="form-select" required>
+                                            <option value="">Select product</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Quantity</label>
+                                        <input type="number" id="saleQuantity" class="form-control" min="1" step="1" required />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Price</label>
+                                        <input type="text" id="salePrice" class="form-control" readonly />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Sale Value</label>
+                                        <input type="text" id="saleValue" class="form-control" readonly />
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary w-100">Save Sale</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-8">
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h5 class="card-title mb-0">Daily Sales</h5>
+                                            <span class="summary-pill">Total Sales: <span id="saleSummaryTotal" class="fw-bold">₹0.00</span></span>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table table-striped" id="dailySalesTable">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Product</th>
+                                                        <th>Qty</th>
+                                                        <th>Price</th>
+                                                        <th>Total</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Monthly Sale Summary</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-borderless" id="monthlySalesTable">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Month</th>
+                                                        <th>Total Qty</th>
+                                                        <th>Total Value</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Finance Module -->
+            <section class="tab-pane fade" id="finance" role="tabpanel">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" id="financeStart" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">End Date</label>
+                            <input type="date" id="financeEnd" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Cost Date</label>
+                            <input type="date" id="costDate" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Daily/Monthly Cost</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" id="costAmount" class="form-control" min="0" step="0.01" />
+                                <button id="addCostBtn" class="btn btn-outline-secondary" type="button">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm summary-card">
+                            <div class="card-body">
+                                <p class="text-muted mb-1">Total Sale</p>
+                                <h3 id="financeSaleTotal">₹0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm summary-card">
+                            <div class="card-body">
+                                <p class="text-muted mb-1">Total Cost</p>
+                                <h3 id="financeCostTotal">₹0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm summary-card">
+                            <div class="card-body">
+                                <p class="text-muted mb-1">Total Profit</p>
+                                <h3 id="financeProfitTotal">₹0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Finance Details</h5>
+                            <button class="btn btn-sm btn-outline-secondary" id="clearFinanceFilter">Clear Filter</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="financeTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Sale</th>
+                                        <th>Cost</th>
+                                        <th>Profit</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Module -->
+            <section class="tab-pane fade" id="report" role="tabpanel">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" id="reportStart" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">End Date</label>
+                            <input type="date" id="reportEnd" class="form-control" />
+                        </div>
+                        <div class="col-md-4 d-flex gap-2">
+                            <button class="btn btn-primary flex-grow-1" id="refreshReport">Apply Filter</button>
+                            <button class="btn btn-outline-secondary" id="resetReport">Clear</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="reportSummary" class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm summary-card">
+                            <div class="card-body">
+                                <p class="text-muted mb-1">Total Sale</p>
+                                <h3 id="reportSaleTotal">₹0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm summary-card">
+                            <div class="card-body">
+                                <p class="text-muted mb-1">Total Cost</p>
+                                <h3 id="reportCostTotal">₹0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow-sm summary-card">
+                            <div class="card-body">
+                                <p class="text-muted mb-1">Total Profit</p>
+                                <h3 id="reportProfitTotal">₹0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Sales vs Cost vs Profit</h5>
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Profit Mix</h5>
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0">Report Preview</h5>
+                            <button class="btn btn-danger" id="exportPdfBtn">Export PDF</button>
+                        </div>
+                        <div id="reportPreview">
+                            <p class="text-muted">Summary of the filtered period:</p>
+                            <ul class="list-group list-group-flush mb-3" id="reportList"></ul>
+                            <div class="table-responsive">
+                                <table class="table table-sm" id="reportTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Sale</th>
+                                            <th>Cost</th>
+                                            <th>Profit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
